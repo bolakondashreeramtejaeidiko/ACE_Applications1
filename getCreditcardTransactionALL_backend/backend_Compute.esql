@@ -1,0 +1,348 @@
+
+
+CREATE COMPUTE MODULE backend_Compute
+	CREATE FUNCTION Main() RETURNS BOOLEAN
+	BEGIN
+		
+		CALL CopyEntireMessage();
+		RETURN TRUE;
+	END;
+
+CREATE PROCEDURE CopyEntireMessage() BEGIN
+	DECLARE ns NAMESPACE 'http://tempuri.org/';
+
+DECLARE refResponse REFERENCE TO OutputRoot;
+DECLARE refNext REFERENCE TO OutputRoot;
+DECLARE refCurrent REFERENCE TO OutputRoot;
+DECLARE refNextInstallment REFERENCE TO OutputRoot;
+DECLARE refNextTransaction REFERENCE TO OutputRoot;
+DECLARE refPending REFERENCE TO OutputRoot;
+DECLARE refCurrentTransaction REFERENCE TO OutputRoot;
+DECLARE refInstalledTransaction REFERENCE TO OutputRoot;
+
+        CREATE LASTCHILD OF OutputRoot DOMAIN('SOAP');
+
+        -- Create SOAP response and first element
+        SET OutputRoot.SOAP.Body.ns:GetCreditCardTransactionsResponse
+            .ns:creditCardNextPeriodInstallments.ns:totalAmount = 0;
+
+        -- Response reference
+        MOVE refResponse TO
+            OutputRoot.SOAP.Body.ns:GetCreditCardTransactionsResponse;
+
+        -- =================================================
+        -- 1. NEXT PERIOD INSTALLMENTS
+        -- =================================================
+
+        MOVE refNext TO refResponse.ns:creditCardNextPeriodInstallments;
+
+        SET refNext.ns:currencyCode = 'currencyCode';
+
+        -- Next period installment
+        SET refNext.ns:listOfNextPeriodInstallment.ns:statementDate =
+            '2026-10-16T14:30:00Z';
+
+        MOVE refNextInstallment TO
+            refNext.ns:listOfNextPeriodInstallment;
+
+        SET refNextInstallment.ns:totalAmount = 0;
+
+        -- Next period transaction
+        SET refNextInstallment.ns:listOfTransaction.ns:utid = 'utid';
+
+        MOVE refNextTransaction TO
+            refNextInstallment.ns:listOfTransaction;
+
+        SET refNextTransaction.ns:remainingInstallAmount = 0;
+        SET refNextTransaction.ns:utid = 'utid';
+        SET refNextTransaction.ns:authorizationNumber = 'authorizationNumber';
+        SET refNextTransaction.ns:panEntryMode = 'panEntryMode';
+        SET refNextTransaction.ns:panEntryModeDescription = 'panEntryModeDescription';
+        SET refNextTransaction.ns:rrn = 'rrn';
+        SET refNextTransaction.ns:amount = 0;
+        SET refNextTransaction.ns:currencyCode = 'currencyCode';
+        SET refNextTransaction.ns:trnAmount = 0;
+        SET refNextTransaction.ns:trnCurrencyCode = 'trnCurrencyCode';
+        SET refNextTransaction.ns:date = '2026-10-16T14:30:00Z';
+        SET refNextTransaction.ns:description = 'description';
+
+        -- Earned point
+        SET refNextTransaction.ns:earnedPoint.ns:amount = 0;
+        SET refNextTransaction.ns:earnedPoint.ns:rewardType = 'rewardType';
+        SET refNextTransaction.ns:earnedPoint.ns:rewardTypeDescription =
+            'rewardTypeDescription';
+
+        SET refNextTransaction.ns:isDeferrable = TRUE;
+        SET refNextTransaction.ns:isSplittableIntoInstallments = TRUE;
+        SET refNextTransaction.ns:totalInstallmentCount = 0;
+        SET refNextTransaction.ns:currentInstallmentNumber = 0;
+        SET refNextTransaction.ns:trnCodeMatrixId = 'trnCodeMatrixId';
+        SET refNextTransaction.ns:trnCodeMatrixDescription = 'trnCodeMatrixDescription';
+        SET refNextTransaction.ns:shadowCardNumber = 'shadowCardNumber';
+        SET refNextTransaction.ns:cardRefNumber = 'cardRefNumber';
+        SET refNextTransaction.ns:maskedCardNumber = 'maskedCardNumber';
+        SET refNextTransaction.ns:mainCardRefNumber = 'mainCardRefNumber';
+        SET refNextTransaction.ns:cardProductVirtualFlag = TRUE;
+        SET refNextTransaction.ns:cardProductDigitalFlag = TRUE;
+        SET refNextTransaction.ns:capitalRewardIndicator = 'capitalRewardIndicator';
+        SET refNextTransaction.ns:mcc = 'mcc';
+        SET refNextTransaction.ns:mccGroupCode = 'mccGroupCode';
+        SET refNextTransaction.ns:mCCGroupDescription = 'mCCGroupDescription';
+        SET refNextTransaction.ns:mccDescription = 'mccDescription';
+        SET refNextTransaction.ns:trnEffect = 'trnEffect';
+        SET refNextTransaction.ns:channelType = 'channelType';
+        SET refNextTransaction.ns:channelTypeDescription = 'channelTypeDescription';
+        SET refNextTransaction.ns:sourceNetwork = 'sourceNetwork';
+        SET refNextTransaction.ns:networkTypeDescription = 'networkTypeDescription';
+        SET refNextTransaction.ns:supplementaryCardFlag = TRUE;
+        SET refNextTransaction.ns:bkmUniqueMerchantId = 'bkmUniqueMerchantId';
+        SET refNextTransaction.ns:installOrderedFlag = TRUE;
+        SET refNextTransaction.ns:orderedInstallCount = 0;
+        SET refNextTransaction.ns:orderedDeferCount = 0;
+        SET refNextTransaction.ns:recordId = 0;
+        SET refNextTransaction.ns:earlyReleaseOrderedFlag = TRUE;
+        SET refNextTransaction.ns:statementFlag = TRUE;
+        SET refNextTransaction.ns:digitalSlipFlag = TRUE;
+        SET refNextTransaction.ns:digitalSlipValue = 'digitalSlipValue';
+        SET refNextTransaction.ns:currentEodDate = '2026-10-16T14:30:00Z';
+        SET refNextTransaction.ns:feeAmount = 0;
+        SET refNextTransaction.ns:bsmvAmount = 0;
+        SET refNextTransaction.ns:kkdfAmount = 0;
+        SET refNextTransaction.ns:installmentFeeAmount = 0;
+        SET refNextTransaction.ns:installmentProfitAmount = 0;
+        SET refNextTransaction.ns:merchantName = 'merchantName';
+        SET refNextTransaction.ns:merchantNumber = 'merchantNumber';
+        SET refNextTransaction.ns:nextStatementDate = '2026-10-16T14:30:00Z';
+        SET refNextTransaction.ns:nextDueDate = '2026-10-16T14:30:00Z';
+
+        -- =================================================
+        -- 2. CURRENT PERIOD TRANSACTIONS
+        -- =================================================
+
+        SET refResponse.ns:creditCardCurrentPeriodTransactions.ns:totalAmount = 0;
+
+        MOVE refCurrent TO
+            refResponse.ns:creditCardCurrentPeriodTransactions;
+
+        SET refCurrent.ns:currentDebt = 0;
+        SET refCurrent.ns:remaingStatementDebt = 0;
+        SET refCurrent.ns:estimatedStatementDebt = 0;
+        SET refCurrent.ns:currencyCode = 'currencyCode';
+
+        -- =================================================
+        -- 3. PENDING PROVISION
+        -- =================================================
+
+        SET refCurrent.ns:listOfPendingProvision.ns:utid = 'utid';
+
+        MOVE refPending TO refCurrent.ns:listOfPendingProvision;
+
+        SET refPending.ns:approvedAuthorizationFlag = TRUE;
+        SET refPending.ns:responseCode = 'responseCode';
+        SET refPending.ns:responseCodeDescription = 'responseCodeDescription';
+        SET refPending.ns:responseReasonCode = 'responseReasonCode';
+        SET refPending.ns:responseReasonCodeDescription =
+            'responseReasonCodeDescription';
+        SET refPending.ns:trnStatusCode = 'trnStatusCode';
+        SET refPending.ns:trnStatusDescription = 'trnStatusDescription';
+        SET refPending.ns:utid = 'utid';
+        SET refPending.ns:authorizationNumber = 'authorizationNumber';
+        SET refPending.ns:panEntryMode = 'panEntryMode';
+        SET refPending.ns:panEntryModeDescription = 'panEntryModeDescription';
+        SET refPending.ns:rrn = 'rrn';
+        SET refPending.ns:amount = 0;
+        SET refPending.ns:currencyCode = 'currencyCode';
+        SET refPending.ns:trnAmount = 0;
+        SET refPending.ns:trnCurrencyCode = 'trnCurrencyCode';
+        SET refPending.ns:date = '2026-10-16T14:30:00Z';
+        SET refPending.ns:description = 'description';
+
+        SET refPending.ns:earnedPoint.ns:amount = 0;
+        SET refPending.ns:earnedPoint.ns:rewardType = 'rewardType';
+        SET refPending.ns:earnedPoint.ns:rewardTypeDescription =
+            'rewardTypeDescription';
+
+        SET refPending.ns:isDeferrable = TRUE;
+        SET refPending.ns:isSplittableIntoInstallments = TRUE;
+        SET refPending.ns:totalInstallmentCount = 0;
+        SET refPending.ns:currentInstallmentNumber = 0;
+        SET refPending.ns:trnCodeMatrixId = 'trnCodeMatrixId';
+        SET refPending.ns:trnCodeMatrixDescription = 'trnCodeMatrixDescription';
+        SET refPending.ns:shadowCardNumber = 'shadowCardNumber';
+        SET refPending.ns:cardRefNumber = 'cardRefNumber';
+        SET refPending.ns:maskedCardNumber = 'maskedCardNumber';
+        SET refPending.ns:mainCardRefNumber = 'mainCardRefNumber';
+        SET refPending.ns:cardProductVirtualFlag = TRUE;
+        SET refPending.ns:cardProductDigitalFlag = TRUE;
+        SET refPending.ns:capitalRewardIndicator = 'capitalRewardIndicator';
+        SET refPending.ns:mcc = 'mcc';
+        SET refPending.ns:mccGroupCode = 'mccGroupCode';
+        SET refPending.ns:mCCGroupDescription = 'mCCGroupDescription';
+        SET refPending.ns:mccDescription = 'mccDescription';
+        SET refPending.ns:trnEffect = 'trnEffect';
+        SET refPending.ns:channelType = 'channelType';
+        SET refPending.ns:channelTypeDescription = 'channelTypeDescription';
+        SET refPending.ns:sourceNetwork = 'sourceNetwork';
+        SET refPending.ns:networkTypeDescription = 'networkTypeDescription';
+        SET refPending.ns:supplementaryCardFlag = TRUE;
+        SET refPending.ns:bkmUniqueMerchantId = 'bkmUniqueMerchantId';
+        SET refPending.ns:installOrderedFlag = TRUE;
+        SET refPending.ns:orderedInstallCount = 0;
+        SET refPending.ns:orderedDeferCount = 0;
+        SET refPending.ns:recordId = 0;
+        SET refPending.ns:earlyReleaseOrderedFlag = TRUE;
+        SET refPending.ns:statementFlag = TRUE;
+        SET refPending.ns:digitalSlipFlag = TRUE;
+        SET refPending.ns:digitalSlipValue = 'digitalSlipValue';
+        SET refPending.ns:currentEodDate = '2026-10-16T14:30:00Z';
+        SET refPending.ns:feeAmount = 0;
+        SET refPending.ns:bsmvAmount = 0;
+        SET refPending.ns:kkdfAmount = 0;
+        SET refPending.ns:installmentFeeAmount = 0;
+        SET refPending.ns:installmentProfitAmount = 0;
+        SET refPending.ns:merchantName = 'merchantName';
+        SET refPending.ns:merchantNumber = 'merchantNumber';
+        SET refPending.ns:nextStatementDate = '2026-10-16T14:30:00Z';
+        SET refPending.ns:nextDueDate = '2026-10-16T14:30:00Z';
+
+        -- =================================================
+        -- 4. CURRENT PERIOD TRANSACTION
+        -- =================================================
+
+        SET refCurrent.ns:listOfCurrentPeriodTransaction.ns:utid = 'utid';
+
+        MOVE refCurrentTransaction TO
+            refCurrent.ns:listOfCurrentPeriodTransaction;
+
+        -- Transaction fields
+        SET refCurrentTransaction.ns:utid = 'utid';
+        SET refCurrentTransaction.ns:authorizationNumber = 'authorizationNumber';
+        SET refCurrentTransaction.ns:panEntryMode = 'panEntryMode';
+        SET refCurrentTransaction.ns:panEntryModeDescription = 'panEntryModeDescription';
+        SET refCurrentTransaction.ns:rrn = 'rrn';
+        SET refCurrentTransaction.ns:amount = 0;
+        SET refCurrentTransaction.ns:currencyCode = 'currencyCode';
+        SET refCurrentTransaction.ns:trnAmount = 0;
+        SET refCurrentTransaction.ns:trnCurrencyCode = 'trnCurrencyCode';
+        SET refCurrentTransaction.ns:date = '2026-10-16T14:30:00Z';
+        SET refCurrentTransaction.ns:description = 'description';
+
+        SET refCurrentTransaction.ns:earnedPoint.ns:amount = 0;
+        SET refCurrentTransaction.ns:earnedPoint.ns:rewardType = 'rewardType';
+        SET refCurrentTransaction.ns:earnedPoint.ns:rewardTypeDescription =
+            'rewardTypeDescription';
+
+        SET refCurrentTransaction.ns:isDeferrable = TRUE;
+        SET refCurrentTransaction.ns:isSplittableIntoInstallments = TRUE;
+        SET refCurrentTransaction.ns:totalInstallmentCount = 0;
+        SET refCurrentTransaction.ns:currentInstallmentNumber = 0;
+        SET refCurrentTransaction.ns:trnCodeMatrixId = 'trnCodeMatrixId';
+        SET refCurrentTransaction.ns:trnCodeMatrixDescription = 'trnCodeMatrixDescription';
+        SET refCurrentTransaction.ns:shadowCardNumber = 'shadowCardNumber';
+        SET refCurrentTransaction.ns:cardRefNumber = 'cardRefNumber';
+        SET refCurrentTransaction.ns:maskedCardNumber = 'maskedCardNumber';
+        SET refCurrentTransaction.ns:mainCardRefNumber = 'mainCardRefNumber';
+        SET refCurrentTransaction.ns:cardProductVirtualFlag = TRUE;
+        SET refCurrentTransaction.ns:cardProductDigitalFlag = TRUE;
+        SET refCurrentTransaction.ns:capitalRewardIndicator = 'capitalRewardIndicator';
+        SET refCurrentTransaction.ns:mcc = 'mcc';
+        SET refCurrentTransaction.ns:mccGroupCode = 'mccGroupCode';
+        SET refCurrentTransaction.ns:mCCGroupDescription = 'mCCGroupDescription';
+        SET refCurrentTransaction.ns:mccDescription = 'mccDescription';
+        SET refCurrentTransaction.ns:trnEffect = 'trnEffect';
+        SET refCurrentTransaction.ns:channelType = 'channelType';
+        SET refCurrentTransaction.ns:channelTypeDescription = 'channelTypeDescription';
+        SET refCurrentTransaction.ns:sourceNetwork = 'sourceNetwork';
+        SET refCurrentTransaction.ns:networkTypeDescription = 'networkTypeDescription';
+        SET refCurrentTransaction.ns:supplementaryCardFlag = TRUE;
+        SET refCurrentTransaction.ns:bkmUniqueMerchantId = 'bkmUniqueMerchantId';
+        SET refCurrentTransaction.ns:installOrderedFlag = TRUE;
+        SET refCurrentTransaction.ns:orderedInstallCount = 0;
+        SET refCurrentTransaction.ns:orderedDeferCount = 0;
+        SET refCurrentTransaction.ns:recordId = 0;
+        SET refCurrentTransaction.ns:earlyReleaseOrderedFlag = TRUE;
+        SET refCurrentTransaction.ns:statementFlag = TRUE;
+        SET refCurrentTransaction.ns:digitalSlipFlag = TRUE;
+        SET refCurrentTransaction.ns:digitalSlipValue = 'digitalSlipValue';
+        SET refCurrentTransaction.ns:currentEodDate = '2026-10-16T14:30:00Z';
+        SET refCurrentTransaction.ns:feeAmount = 0;
+        SET refCurrentTransaction.ns:bsmvAmount = 0;
+        SET refCurrentTransaction.ns:kkdfAmount = 0;
+        SET refCurrentTransaction.ns:installmentFeeAmount = 0;
+        SET refCurrentTransaction.ns:installmentProfitAmount = 0;
+        SET refCurrentTransaction.ns:merchantName = 'merchantName';
+        SET refCurrentTransaction.ns:merchantNumber = 'merchantNumber';
+        SET refCurrentTransaction.ns:nextStatementDate = '2026-10-16T14:30:00Z';
+        SET refCurrentTransaction.ns:nextDueDate = '2026-10-16T14:30:00Z';
+
+        -- =================================================
+        -- 5. INSTALLED TRANSACTION
+        -- =================================================
+
+        SET refCurrent.ns:listOfInstalledTransaction.ns:utid = 'utid';
+
+        MOVE refInstalledTransaction TO
+            refCurrent.ns:listOfInstalledTransaction;
+
+        SET refInstalledTransaction.ns:remainingInstallAmount = 0;
+        SET refInstalledTransaction.ns:utid = 'utid';
+        SET refInstalledTransaction.ns:authorizationNumber = 'authorizationNumber';
+        SET refInstalledTransaction.ns:panEntryMode = 'panEntryMode';
+        SET refInstalledTransaction.ns:panEntryModeDescription = 'panEntryModeDescription';
+        SET refInstalledTransaction.ns:rrn = 'rrn';
+        SET refInstalledTransaction.ns:amount = 0;
+        SET refInstalledTransaction.ns:currencyCode = 'currencyCode';
+        SET refInstalledTransaction.ns:trnAmount = 0;
+        SET refInstalledTransaction.ns:trnCurrencyCode = 'trnCurrencyCode';
+        SET refInstalledTransaction.ns:date = '2026-10-16T14:30:00Z';
+        SET refInstalledTransaction.ns:description = 'description';
+
+        SET refInstalledTransaction.ns:earnedPoint.ns:amount = 0;
+        SET refInstalledTransaction.ns:earnedPoint.ns:rewardType = 'rewardType';
+        SET refInstalledTransaction.ns:earnedPoint.ns:rewardTypeDescription =
+            'rewardTypeDescription';
+
+        SET refInstalledTransaction.ns:isDeferrable = TRUE;
+        SET refInstalledTransaction.ns:isSplittableIntoInstallments = TRUE;
+        SET refInstalledTransaction.ns:totalInstallmentCount = 0;
+        SET refInstalledTransaction.ns:currentInstallmentNumber = 0;
+        SET refInstalledTransaction.ns:trnCodeMatrixId = 'trnCodeMatrixId';
+        SET refInstalledTransaction.ns:trnCodeMatrixDescription = 'trnCodeMatrixDescription';
+        SET refInstalledTransaction.ns:shadowCardNumber = 'shadowCardNumber';
+        SET refInstalledTransaction.ns:cardRefNumber = 'cardRefNumber';
+        SET refInstalledTransaction.ns:maskedCardNumber = 'maskedCardNumber';
+        SET refInstalledTransaction.ns:mainCardRefNumber = 'mainCardRefNumber';
+        SET refInstalledTransaction.ns:cardProductVirtualFlag = TRUE;
+        SET refInstalledTransaction.ns:cardProductDigitalFlag = TRUE;
+        SET refInstalledTransaction.ns:capitalRewardIndicator = 'capitalRewardIndicator';
+        SET refInstalledTransaction.ns:mcc = 'mcc';
+        SET refInstalledTransaction.ns:mccGroupCode = 'mccGroupCode';
+        SET refInstalledTransaction.ns:mCCGroupDescription = 'mCCGroupDescription';
+        SET refInstalledTransaction.ns:mccDescription = 'mccDescription';
+        SET refInstalledTransaction.ns:trnEffect = 'trnEffect';
+        SET refInstalledTransaction.ns:channelType = 'channelType';
+        SET refInstalledTransaction.ns:channelTypeDescription = 'channelTypeDescription';
+        SET refInstalledTransaction.ns:sourceNetwork = 'sourceNetwork';
+        SET refInstalledTransaction.ns:networkTypeDescription = 'networkTypeDescription';
+        SET refInstalledTransaction.ns:supplementaryCardFlag = TRUE;
+        SET refInstalledTransaction.ns:bkmUniqueMerchantId = 'bkmUniqueMerchantId';
+        SET refInstalledTransaction.ns:installOrderedFlag = TRUE;
+        SET refInstalledTransaction.ns:orderedInstallCount = 0;
+        SET refInstalledTransaction.ns:orderedDeferCount = 0;
+        SET refInstalledTransaction.ns:recordId = 0;
+        SET refInstalledTransaction.ns:earlyReleaseOrderedFlag = TRUE;
+        SET refInstalledTransaction.ns:statementFlag = TRUE;
+        SET refInstalledTransaction.ns:digitalSlipFlag = TRUE;
+        SET refInstalledTransaction.ns:digitalSlipValue = 'digitalSlipValue';
+        SET refInstalledTransaction.ns:currentEodDate = '2026-10-16T14:30:00Z';
+        SET refInstalledTransaction.ns:feeAmount = 0;
+        SET refInstalledTransaction.ns:bsmvAmount = 0;
+        SET refInstalledTransaction.ns:kkdfAmount = 0;
+        SET refInstalledTransaction.ns:installmentFeeAmount = 0;
+        SET refInstalledTransaction.ns:installmentProfitAmount = 0;
+        SET refInstalledTransaction.ns:merchantName = 'merchantName';
+        SET refInstalledTransaction.ns:merchantNumber = 'merchantNumber';
+        SET refInstalledTransaction.ns:nextStatementDate = '2026-10-16T14:30:00Z';
+        SET refInstalledTransaction.ns:nextDueDate = '2026-10-16T14:30:00Z';
+	END;
+END MODULE;
