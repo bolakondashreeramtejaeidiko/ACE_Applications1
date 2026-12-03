@@ -3,7 +3,6 @@
 CREATE COMPUTE MODULE backend_Compute
 	CREATE FUNCTION Main() RETURNS BOOLEAN
 	BEGIN
-		--hii
 		CALL CopyEntireMessage();
 		RETURN TRUE;
 	END;
